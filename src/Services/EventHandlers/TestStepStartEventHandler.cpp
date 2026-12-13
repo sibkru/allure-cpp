@@ -2,6 +2,8 @@
 
 #include "Model/Action.h"
 #include "Model/ExpectedResult.h"
+#include "Model/GenericStep.h"
+#include "Model/StepType.h"
 #include "Model/TestProgram.h"
 #include "Services/System/ITimeService.h"
 
@@ -17,7 +19,13 @@ namespace allure { namespace service {
 
 	void TestStepStartEventHandler::handleTestStepStart(const std::string& testStepName, bool isAction) const
 	{
-		auto step = buildStep(isAction);
+		const auto stepType = isAction ? model::StepType::ACTION_STEP : model::StepType::EXPECTED_RESULT_STEP;
+		handleTestStepStart(testStepName, stepType);
+	}
+
+	void TestStepStartEventHandler::handleTestStepStart(const std::string& testStepName, model::StepType stepType) const
+	{
+		auto step = buildStep(stepType);
 		step->setName(testStepName);
 		step->setStart(m_timeService->getCurrentTime());
 		step->setStage(model::Stage::RUNNING);
@@ -39,16 +47,17 @@ namespace allure { namespace service {
 		}
 	}
 
-	std::unique_ptr<model::Step> TestStepStartEventHandler::buildStep(bool isAction) const
+	std::unique_ptr<model::Step> TestStepStartEventHandler::buildStep(model::StepType stepType) const
 	{
-		if (isAction)
+		if (stepType == model::StepType::ACTION_STEP)
 		{
 			return std::make_unique<model::Action>();
 		}
-		else
+		if (stepType == model::StepType::EXPECTED_RESULT_STEP)
 		{
 			return std::make_unique<model::ExpectedResult>();
 		}
+		return std::make_unique<model::GenericStep>();
 	}
 
 	model::TestCase& TestStepStartEventHandler::getRunningTestCase() const

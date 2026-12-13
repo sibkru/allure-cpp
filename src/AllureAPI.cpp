@@ -123,7 +123,7 @@ namespace allure {
 
 	void AllureAPI::setTestSuiteDescription(const std::string& description)
 	{
-		setTestSuiteLabel(model::test_property::FEATURE_PROPERTY, description);
+		setTestSuiteLabel(model::test_property::DESCRIPTION_PROPERTY, description);
 	}
 
 	void AllureAPI::setTestSuiteEpic(const std::string& epic)

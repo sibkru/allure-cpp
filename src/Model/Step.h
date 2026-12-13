@@ -2,6 +2,7 @@
 
 #include "Parameter.h"
 #include "Attachment.h"
+#include <cstdint>
 #include <string>
 #include <vector>
 #include <memory>
@@ -26,14 +27,14 @@ namespace allure { namespace model {
 		std::string getName() const;
 		Status getStatus() const;
 		Stage getStage() const;
-		time_t getStart() const;
-		time_t getStop() const;
+		std::int64_t getStart() const;
+		std::int64_t getStop() const;
 
 		void setName(const std::string&);
 		void setStatus(Status);
 		void setStage(Stage);
-		void setStart(time_t);
-		void setStop(time_t);
+		void setStart(std::int64_t);
+		void setStop(std::int64_t);
 
 		unsigned int getStepCount() const;
 		const Step* getStep(unsigned int index) const;
@@ -58,8 +59,8 @@ namespace allure { namespace model {
 		std::string m_name;
 		Status m_status;
 		Stage m_stage;
-		time_t m_start;
-		time_t m_stop;
+		std::int64_t m_start;
+		std::int64_t m_stop;
 		std::vector< std::unique_ptr<Step> > m_steps;
 		std::vector<Parameter> m_parameters;
 		std::vector<Attachment> m_attachments;

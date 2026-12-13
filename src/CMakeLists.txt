@@ -66,6 +66,10 @@ target_include_directories(${ALLURE_CPP} PUBLIC
 # Link dependencies
 target_link_libraries(${ALLURE_CPP} PUBLIC nlohmann_json::nlohmann_json fmt::fmt)
 
+if(WIN32)
+    target_link_libraries(${ALLURE_CPP} PRIVATE ws2_32)
+endif()
+
 # Require C++17
 target_compile_features(${ALLURE_CPP} PUBLIC cxx_std_17)
 

@@ -47,12 +47,12 @@ namespace allure { namespace model {
 		return m_stage;
 	}
 
-	time_t FixtureStep::getStart() const
+	std::int64_t FixtureStep::getStart() const
 	{
 		return m_start;
 	}
 
-	time_t FixtureStep::getStop() const
+	std::int64_t FixtureStep::getStop() const
 	{
 		return m_stop;
 	}
@@ -72,12 +72,12 @@ namespace allure { namespace model {
 		m_stage = stage;
 	}
 
-	void FixtureStep::setStart(time_t start)
+	void FixtureStep::setStart(std::int64_t start)
 	{
 		m_start = start;
 	}
 
-	void FixtureStep::setStop(time_t stop)
+	void FixtureStep::setStop(std::int64_t stop)
 	{
 		m_stop = stop;
 	}
@@ -205,12 +205,12 @@ namespace allure { namespace model {
 		return m_name;
 	}
 
-	time_t Container::getStart() const
+	std::int64_t Container::getStart() const
 	{
 		return m_start;
 	}
 
-	time_t Container::getStop() const
+	std::int64_t Container::getStop() const
 	{
 		return m_stop;
 	}
@@ -225,12 +225,12 @@ namespace allure { namespace model {
 		m_name = name;
 	}
 
-	void Container::setStart(time_t start)
+	void Container::setStart(std::int64_t start)
 	{
 		m_start = start;
 	}
 
-	void Container::setStop(time_t stop)
+	void Container::setStop(std::int64_t stop)
 	{
 		m_stop = stop;
 	}

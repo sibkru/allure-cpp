@@ -2,9 +2,6 @@
 
 #include "IFileService.h"
 
-#include <vector>
-
-
 namespace allure { namespace service {
 
 	class FileService : public IFileService
@@ -17,12 +14,6 @@ namespace allure { namespace service {
 
 	private:
 		void createFileFolder(const std::string& filePath) const;
-
-		std::vector<std::string> getPathFragments(const std::string& filepath) const;
-		std::string joinPath(std::vector<std::string>& pathFragments) const;
-
-		bool folderExists(const std::string& folderPath) const;
-		void createFolder(const std::string folderPath) const;
 	};
 
 }} // namespace allure::service

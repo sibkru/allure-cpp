@@ -18,6 +18,8 @@ namespace allure { namespace model {
 		void setName(const std::string&);
 		void setValue(const std::string&);
 
+		static bool isSingletonName(const std::string& name);
+
 		virtual Label& operator= (const Label&);
 		friend bool operator== (const Label& lhs, const Label& rhs);
 		friend bool operator!= (const Label& lhs, const Label& rhs);

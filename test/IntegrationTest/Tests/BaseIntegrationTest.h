@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <allure-cpp.h>
 #include "Model/TestSuite.h"
 
@@ -21,7 +22,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		void SetUp();
 		void TearDown();
 
-		void setCurrentTime(time_t);
+		void setCurrentTime(std::int64_t);
 		void setNextUUIDToGenerate(const std::string&);
 		StubEventListener& getEventListener() const;
 
@@ -37,7 +38,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 	private:
 		std::unique_ptr<StubEventListener> m_eventListener;
 
-		time_t m_currentTime;
+		std::int64_t m_currentTime;
 		std::string m_nextUUIDToGenerate;
 		std::vector<StubFile> m_savedFiles;
 	};

@@ -1,6 +1,7 @@
 #include "StepGuard.h"
 #include "Core.h"
 #include "../Model/Status.h"
+#include "../Model/StepType.h"
 #include "../Services/EventHandlers/ITestStepStartEventHandler.h"
 #include "../Services/EventHandlers/ITestStepEndEventHandler.h"
 
@@ -24,7 +25,7 @@ StepGuard::StepGuard(std::string_view name)
 {
     auto factory = detail::getServicesFactory();
     auto handler = factory->buildTestStepStartEventHandler();
-    handler->handleTestStepStart(std::string(name), true);  // true = isAction
+    handler->handleTestStepStart(std::string(name), model::StepType::GENERIC_STEP);
 }
 
 StepGuard::~StepGuard() noexcept {

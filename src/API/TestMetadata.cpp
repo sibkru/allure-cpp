@@ -208,7 +208,7 @@ SuiteMetadata& SuiteMetadata::description(std::string_view desc) {
     m_operations.push_back([desc = std::string(desc)]() {
         auto factory = detail::getServicesFactory();
         auto setter = factory->buildTestSuitePropertySetter();
-        setter->setProperty(model::test_property::FEATURE_PROPERTY, desc);
+        setter->setProperty(model::test_property::DESCRIPTION_PROPERTY, desc);
     });
     return *this;
 }

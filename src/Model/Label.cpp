@@ -35,6 +35,24 @@ namespace allure { namespace model {
 		m_value = value;
 	}
 
+	bool Label::isSingletonName(const std::string& name)
+	{
+		static const char* kSingletonLabels[] = {
+			"severity", "language", "framework", "suite", "parentSuite",
+			"subSuite", "package", "host", "thread", "layer",
+			"AS_ID", "ALLURE_ID", "testClass", "testMethod"
+		};
+
+		for (const char* singleton : kSingletonLabels)
+		{
+			if (name == singleton)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	Label& Label::operator= (const Label& other)
 	{
 		m_name = other.m_name;

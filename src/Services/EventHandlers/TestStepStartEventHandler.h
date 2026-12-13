@@ -11,7 +11,7 @@ namespace allure { namespace model {
 	class TestProgram;
 	class TestSuite;
 	class TestCase;
-}} // namespace allure::service
+}} // namespace allure::model
 
 namespace allure { namespace service {
 
@@ -25,6 +25,7 @@ namespace allure { namespace service {
 		virtual ~TestStepStartEventHandler() = default;
 
 		void handleTestStepStart(const std::string& testStepDescription, bool isAction) const override;
+		void handleTestStepStart(const std::string& testStepDescription, model::StepType stepType) const override;
 
 	public:
 		struct NoRunningTestSuiteException : std::runtime_error
@@ -42,7 +43,7 @@ namespace allure { namespace service {
 		};
 
 	private:
-		std::unique_ptr<model::Step> buildStep(bool isAction) const;
+		std::unique_ptr<model::Step> buildStep(model::StepType stepType) const;
 		model::TestCase& getRunningTestCase() const;
 		model::TestSuite& getRunningTestSuite() const;
 

@@ -53,6 +53,14 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		ASSERT_EQ(newTestSuiteName, m_runningTestSuite->getName());
 	}
 
+	TEST_F(TestSuitePropertySetterTest, testSetPropertyForDescriptionUpdatesDescriptionWithoutAddingFeatureLabel)
+	{
+		std::string newDescription = "Suite description text";
+		m_service->setProperty(model::test_property::DESCRIPTION_PROPERTY, newDescription);
+		ASSERT_EQ(newDescription, m_runningTestSuite->getDescription());
+		ASSERT_EQ(nullptr, m_runningTestSuite->getLabel(model::test_property::FEATURE_PROPERTY));
+	}
+
 	TEST_F(TestSuitePropertySetterTest, testSetPropertyForCustomPropertyNameAddsLabelToTestSuite)
 	{
 		std::string customPropertyName = "CustomProperty";

@@ -11,7 +11,7 @@ namespace allure { namespace service {
 		TimeService();
 		virtual ~TimeService() = default;
 
-		time_t getCurrentTime() const;
+		std::int64_t getCurrentTime() const;
 	};
 
 }} // namespace allure::service

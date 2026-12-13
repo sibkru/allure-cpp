@@ -79,7 +79,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		MockFileService* m_fileService;
 
 		model::TestSuite* m_runningTestSuite;
-		time_t m_currentTime;
+		std::int64_t m_currentTime;
 	};
 
 

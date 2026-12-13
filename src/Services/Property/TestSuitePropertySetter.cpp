@@ -28,6 +28,10 @@ namespace allure { namespace service {
 		{
 			testSuite.setName(value);
 		}
+		else if (name == model::test_property::DESCRIPTION_PROPERTY)
+		{
+			testSuite.setDescription(value);
+		}
 		else
 		{
 			model::Label label;

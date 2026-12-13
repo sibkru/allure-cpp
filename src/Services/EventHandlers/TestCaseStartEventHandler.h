@@ -39,6 +39,7 @@ namespace allure { namespace service {
 	private:
 		model::TestSuite& getRunningTestSuite() const;
 		void addCommonLabels(model::TestCase& testCase, const std::string& suiteName) const;
+		void inheritSuiteLabels(model::TestCase& testCase, const model::TestSuite& testSuite) const;
 
 	private:
 		model::TestProgram& m_testProgram;

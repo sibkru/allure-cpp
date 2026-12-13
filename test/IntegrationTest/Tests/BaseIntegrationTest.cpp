@@ -33,7 +33,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		service::ServicesFactory::setInstance(nullptr);
 	}
 
-	void BaseIntegrationTest::setCurrentTime(time_t currentTime)
+	void BaseIntegrationTest::setCurrentTime(std::int64_t currentTime)
 	{
 		m_currentTime = currentTime;
 	}
@@ -96,7 +96,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 			{
 				auto timeService = new MockTimeService();
 				ON_CALL(*timeService, getCurrentTime()).WillByDefault(Invoke(
-					[this]() -> time_t
+					[this]() -> std::int64_t
 					{
 						return m_currentTime;
 					}

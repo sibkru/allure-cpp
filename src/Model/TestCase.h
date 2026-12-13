@@ -8,6 +8,7 @@
 #include "Link.h"
 #include "Attachment.h"
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -31,8 +32,8 @@ namespace allure { namespace model {
 		std::string getDescriptionHtml() const;
 		Status getStatus() const;
 		Stage getStage() const;
-		time_t getStart() const;
-		time_t getStop() const;
+		std::int64_t getStart() const;
+		std::int64_t getStop() const;
 		std::string getStatusMessage() const;
 		std::string getStatusTrace() const;
 		bool getStatusKnown() const;
@@ -48,8 +49,8 @@ namespace allure { namespace model {
 		void setDescriptionHtml(const std::string&);
 		void setStatus(Status);
 		void setStage(Stage);
-		void setStart(time_t);
-		void setStop(time_t);
+		void setStart(std::int64_t);
+		void setStop(std::int64_t);
 		void setStatusMessage(const std::string&);
 		void setStatusTrace(const std::string&);
 		void setStatusKnown(bool);
@@ -98,8 +99,8 @@ namespace allure { namespace model {
 		std::string m_descriptionHtml;
 		Status m_status;
 		Stage m_stage;
-		time_t m_start;
-		time_t m_stop;
+		std::int64_t m_start;
+		std::int64_t m_stop;
 		std::string m_statusMessage;
 		std::string m_statusTrace;
 		bool m_statusKnown;

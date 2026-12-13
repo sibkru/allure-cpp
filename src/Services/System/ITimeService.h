@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 
 
@@ -10,7 +11,7 @@ namespace allure { namespace service {
 	public:
 		virtual ~ITimeService() = default;
 
-		virtual time_t getCurrentTime() const = 0;
+		virtual std::int64_t getCurrentTime() const = 0;
 	};
 
 }} // namespace allure::service

@@ -46,6 +46,15 @@ public:
     static Attachment fromText(std::string_view name, std::string_view content);
 
     /**
+     * @brief Creates a JSON attachment.
+     * @param name The name of the attachment.
+     * @param content The UTF-8 JSON content.
+     * @note Content is copied into the attachment buffer.
+     * @return An Attachment object.
+     */
+    static Attachment fromJson(std::string_view name, std::string_view content);
+
+    /**
      * @brief Creates an attachment from a file.
      * @param name The name of the attachment.
      * @param filePath The path to the file. The MIME type will be detected automatically.
@@ -75,6 +84,13 @@ private:
  * @param content The text content to attach.
  */
 void attachText(std::string_view name, std::string_view content);
+
+/**
+ * @brief Convenience function to attach UTF-8 JSON content.
+ * @param name The name of the attachment.
+ * @param content The JSON content to attach.
+ */
+void attachJson(std::string_view name, std::string_view content);
 
 /**
  * @brief Convenience function to attach a file.

@@ -73,7 +73,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 
 		model::TestSuite* m_runningTestSuite;
 		std::string m_generatedUUID;
-		time_t m_currentTime;
+		std::int64_t m_currentTime;
 	};
 
 	std::string generateStableId(const std::string& fullName)
@@ -102,14 +102,130 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		EXPECT_EQ(expectedStableId, addedTestCase.getHistoryId());
 		EXPECT_EQ(expectedStableId, addedTestCase.getTestCaseId());
 
-		// ALLURE_ID label should be set to the stable id used for history and testCase ids
+		// Synthetic hash should not be emitted as an ALLURE_ID label (reserved for explicit TMS/TestOps IDs)
 		auto allureIdLabel = std::find_if(addedTestCase.getLabels().begin(), addedTestCase.getLabels().end(),
 				[](const allure::model::Label& label) { return label.getName() == "ALLURE_ID"; });
-		ASSERT_NE(allureIdLabel, addedTestCase.getLabels().end());
-		EXPECT_EQ(expectedStableId, allureIdLabel->getValue());
+		EXPECT_EQ(allureIdLabel, addedTestCase.getLabels().end());
 		EXPECT_EQ(m_currentTime, addedTestCase.getStart());
 		EXPECT_EQ(model::Stage::RUNNING, addedTestCase.getStage());
 		EXPECT_EQ(model::Status::UNKNOWN, addedTestCase.getStatus());
+	}
+
+	TEST_F(TestCaseStartEventHandlerTest, testHandleTestCaseStartInheritsSuiteLabelsAndDeduplicatesSingletons)
+	{
+		model::Label epicLabel;
+		epicLabel.setName("epic");
+		epicLabel.setValue("CoreEpic");
+		m_runningTestSuite->addLabel(epicLabel);
+
+		model::Label layerLabel;
+		layerLabel.setName("layer");
+		layerLabel.setValue("module");
+		m_runningTestSuite->addLabel(layerLabel);
+
+		model::Label severityLabel;
+		severityLabel.setName("severity");
+		severityLabel.setValue("critical");
+		m_runningTestSuite->addLabel(severityLabel);
+
+		m_service->handleTestCaseStart("InheritedTestCase");
+		model::TestCase& addedTestCase = m_runningTestSuite->getTestCases()[0];
+
+		model::Label langOverride;
+		langOverride.setName("language");
+		langOverride.setValue("lua");
+		addedTestCase.addLabel(langOverride);
+
+		model::Label asId1;
+		asId1.setName("AS_ID");
+		asId1.setValue("100");
+		addedTestCase.addLabel(asId1);
+		model::Label asId2;
+		asId2.setName("AS_ID");
+		asId2.setValue("200");
+		addedTestCase.addLabel(asId2);
+
+		model::Label tag1;
+		tag1.setName("tag");
+		tag1.setValue("cpp");
+		addedTestCase.addLabel(tag1);
+		model::Label tag2;
+		tag2.setName("tag");
+		tag2.setValue("lua");
+		addedTestCase.addLabel(tag2);
+		addedTestCase.addLabel(tag2);
+
+		auto countByName = [&](const std::string& name) {
+			return std::count_if(addedTestCase.getLabels().begin(), addedTestCase.getLabels().end(),
+				[&](const allure::model::Label& l) { return l.getName() == name; });
+		};
+		auto findValue = [&](const std::string& name) -> std::string {
+			auto it = std::find_if(addedTestCase.getLabels().begin(), addedTestCase.getLabels().end(),
+				[&](const allure::model::Label& l) { return l.getName() == name; });
+			return it != addedTestCase.getLabels().end() ? it->getValue() : "";
+		};
+
+		EXPECT_EQ(1, countByName("epic"));
+		EXPECT_EQ("CoreEpic", findValue("epic"));
+		EXPECT_EQ(1, countByName("layer"));
+		EXPECT_EQ("module", findValue("layer"));
+		EXPECT_EQ(1, countByName("severity"));
+		EXPECT_EQ("critical", findValue("severity"));
+		EXPECT_EQ(1, countByName("language"));
+		EXPECT_EQ("lua", findValue("language"));
+		EXPECT_EQ(1, countByName("AS_ID"));
+		EXPECT_EQ("200", findValue("AS_ID"));
+		EXPECT_EQ(2, countByName("tag"));
+	}
+
+	TEST_F(TestCaseStartEventHandlerTest, testHandleTestCaseStartDerivesFrameworkLabelFromTestProgram)
+	{
+		m_testProgram.setFrameworkName("CppUTest");
+		m_service->handleTestCaseStart("CppUTestCase");
+
+		const model::TestCase& addedTestCase = m_runningTestSuite->getTestCases()[0];
+		auto it = std::find_if(addedTestCase.getLabels().begin(), addedTestCase.getLabels().end(),
+			[](const allure::model::Label& l) { return l.getName() == "framework"; });
+		ASSERT_NE(it, addedTestCase.getLabels().end());
+		EXPECT_EQ("cpputest", it->getValue());
+	}
+
+	TEST_F(TestCaseStartEventHandlerTest, testSuiteSupportsMultipleTagLabelsAndOverwritesSingletons)
+	{
+		model::Label tag1;
+		tag1.setName("tag");
+		tag1.setValue("smoke");
+		m_runningTestSuite->addLabel(tag1);
+
+		model::Label tag2;
+		tag2.setName("tag");
+		tag2.setValue("regression");
+		m_runningTestSuite->addLabel(tag2);
+
+		m_runningTestSuite->addLabel(tag1);
+
+		model::Label sev1;
+		sev1.setName("severity");
+		sev1.setValue("normal");
+		m_runningTestSuite->addLabel(sev1);
+
+		model::Label sev2;
+		sev2.setName("severity");
+		sev2.setValue("critical");
+		m_runningTestSuite->addLabel(sev2);
+
+		m_service->handleTestCaseStart("SuiteTagInheritance");
+		const model::TestCase& addedTestCase = m_runningTestSuite->getTestCases()[0];
+
+		const auto& labels = addedTestCase.getLabels();
+		EXPECT_EQ(2, std::count_if(labels.begin(), labels.end(),
+			[](const allure::model::Label& l) { return l.getName() == "tag"; }));
+		EXPECT_EQ(1, std::count_if(labels.begin(), labels.end(),
+			[](const allure::model::Label& l) { return l.getName() == "severity"; }));
+		auto sevIt = std::find_if(labels.begin(), labels.end(),
+			[](const allure::model::Label& l) { return l.getName() == "severity"; });
+		ASSERT_NE(sevIt, labels.end());
+		EXPECT_EQ("critical", sevIt->getValue());
 	}
 
 	TEST_F(TestCaseStartEventHandlerTest, testHandleTestCaseStartThrowsExceptionWhenNoRunningTestSuite)

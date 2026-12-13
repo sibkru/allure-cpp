@@ -52,7 +52,7 @@ namespace systelab { namespace gtest_allure { namespace unit_test {
 		MockTimeService* m_timeService;
 
 		std::string m_generatedUUID;
-		time_t m_currentTime;
+		std::int64_t m_currentTime;
 	};
 
 

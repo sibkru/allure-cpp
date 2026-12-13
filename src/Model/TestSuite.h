@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 
 #include "Label.h"
 #include "Link.h"
@@ -19,26 +20,28 @@ namespace allure { namespace model {
 
 		std::string getUUID() const;
 		std::string getName() const;
+		std::string getDescription() const;
 		std::string getTmsId() const;
 		std::string getHistoryId() const;
 		std::string getTestCaseId() const;
 		std::string getFullName() const;
 		Status getStatus() const;
 		Stage getStage() const;
-		time_t getStart() const;
-		time_t getStop() const;
+		std::int64_t getStart() const;
+		std::int64_t getStop() const;
 		Format getFormat() const;
 
 		void setUUID(const std::string&);
 		void setName(const std::string&);
+		void setDescription(const std::string&);
 		void setTmsId(const std::string&);
 		void setHistoryId(const std::string&);
 		void setTestCaseId(const std::string&);
 		void setFullName(const std::string&);
 		void setStatus(Status);
 		void setStage(Stage);
-		void setStart(time_t);
-		void setStop(time_t);
+		void setStart(std::int64_t);
+		void setStop(std::int64_t);
 		void setFormat(Format);
 
 		const std::vector<Label>& getLabels() const;
@@ -60,14 +63,15 @@ namespace allure { namespace model {
 	private:
 		std::string m_uuid;
 		std::string m_name;
+		std::string m_description;
 		std::string m_tmsId;
 		std::string m_historyId;
 		std::string m_testCaseId;
 		std::string m_fullName;
 		Status m_status;
 		Stage m_stage;
-		time_t m_start;
-		time_t m_stop;
+		std::int64_t m_start;
+		std::int64_t m_stop;
 		Format m_format;
 
 		std::vector<Label> m_labels;

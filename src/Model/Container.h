@@ -6,6 +6,7 @@
 #include "Parameter.h"
 #include "Attachment.h"
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -25,14 +26,14 @@ namespace allure { namespace model {
 		std::string getName() const;
 		Status getStatus() const;
 		Stage getStage() const;
-		time_t getStart() const;
-		time_t getStop() const;
+		std::int64_t getStart() const;
+		std::int64_t getStop() const;
 
 		void setName(const std::string&);
 		void setStatus(Status);
 		void setStage(Stage);
-		void setStart(time_t);
-		void setStop(time_t);
+		void setStart(std::int64_t);
+		void setStop(std::int64_t);
 
 		const std::vector<Parameter>& getParameters() const;
 		void addParameter(const Parameter&);
@@ -53,8 +54,8 @@ namespace allure { namespace model {
 		std::string m_name;
 		Status m_status;
 		Stage m_stage;
-		time_t m_start;
-		time_t m_stop;
+		std::int64_t m_start;
+		std::int64_t m_stop;
 		std::vector<Parameter> m_parameters;
 		std::vector<Attachment> m_attachments;
 		std::vector< std::unique_ptr<FixtureStep> > m_steps;
@@ -70,13 +71,13 @@ namespace allure { namespace model {
 
 		std::string getUUID() const;
 		std::string getName() const;
-		time_t getStart() const;
-		time_t getStop() const;
+		std::int64_t getStart() const;
+		std::int64_t getStop() const;
 
 		void setUUID(const std::string&);
 		void setName(const std::string&);
-		void setStart(time_t);
-		void setStop(time_t);
+		void setStart(std::int64_t);
+		void setStop(std::int64_t);
 
 		const std::vector<std::string>& getChildren() const;
 		void addChild(const std::string& testCaseUUID);
@@ -94,8 +95,8 @@ namespace allure { namespace model {
 	private:
 		std::string m_uuid;
 		std::string m_name;
-		time_t m_start;
-		time_t m_stop;
+		std::int64_t m_start;
+		std::int64_t m_stop;
 		std::vector<std::string> m_children;  // UUIDs of test case result files
 		std::vector<FixtureStep> m_befores;   // Setup steps
 		std::vector<FixtureStep> m_afters;    // Teardown steps

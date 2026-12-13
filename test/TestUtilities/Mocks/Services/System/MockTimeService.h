@@ -11,7 +11,7 @@ namespace allure { namespace test_utility {
 		MockTimeService();
 		virtual ~MockTimeService();
 
-		MOCK_CONST_METHOD0(getCurrentTime, time_t());
+		MOCK_CONST_METHOD0(getCurrentTime, std::int64_t());
 	};
 
 }} // namespace allure::test_utility
